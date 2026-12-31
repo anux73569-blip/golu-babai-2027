@@ -1,0 +1,452 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Hind Siliguri", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #8f1116;
+    color: #fffaf5;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.stamp-perforated {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 12px, transparent 5px, black 5.5px),
+    radial-gradient(circle at 100% 12px, transparent 5px, black 5.5px);
+  -webkit-mask-size: 100% 24px;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at 0 12px, transparent 5px, black 5.5px),
+    radial-gradient(circle at 100% 12px, transparent 5px, black 5.5px);
+  mask-size: 100% 24px;
+  mask-composite: intersect;
+}
+
+/* Luminous Light White + Blush Pink + Soft Rose Aurora */
+@keyframes auroraDriftOne {
+  0%, 100% {
+    transform: translate3d(-10%, -8%, 0) scale(1) rotate(0deg);
+    opacity: 0.78;
+  }
+  33% {
+    transform: translate3d(14%, 12%, 0) scale(1.18) rotate(14deg);
+    opacity: 0.94;
+  }
+  66% {
+    transform: translate3d(-6%, 16%, 0) scale(0.96) rotate(-10deg);
+    opacity: 0.72;
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0%, 100% {
+    transform: translate3d(12%, 6%, 0) scale(1.08) rotate(0deg);
+    opacity: 0.74;
+  }
+  40% {
+    transform: translate3d(-14%, -10%, 0) scale(1.22) rotate(-16deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translate3d(6%, -12%, 0) scale(0.94) rotate(10deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes auroraDriftThree {
+  0%, 100% {
+    transform: translate3d(0%, 12%, 0) scale(1) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-10%, -10%, 0) scale(1.22) rotate(20deg);
+    opacity: 0.88;
+  }
+}
+
+.animate-aurora-1 {
+  animation: auroraDriftOne 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-2 {
+  animation: auroraDriftTwo 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-3 {
+  animation: auroraDriftThree 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes prismSweep {
+  0% {
+    transform: translate3d(-40%, 0, 0) rotate(-32deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0) rotate(-32deg);
+    opacity: 0;
+  }
+}
+
+.animate-prism {
+  animation: prismSweep 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes shimmerGlide {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+  }
+}
+
+.ribbon-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(255, 255, 255, 0.78) 48%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(251, 113, 133, 0.48) 54%,
+    transparent 78%
+  );
+  animation: shimmerGlide 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes giftFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(0.7deg);
+  }
+}
+
+.animate-gift-float {
+  animation: giftFloat 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes boxRumble {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  12% { transform: translate3d(-8px, -2px, 0) rotate(-3.5deg) scale(1.04); }
+  24% { transform: translate3d(9px, -5px, 0) rotate(3.8deg) scale(1.06); }
+  36% { transform: translate3d(-10px, -7px, 0) rotate(-4.5deg) scale(1.08); }
+  48% { transform: translate3d(10px, -6px, 0) rotate(4.5deg) scale(1.1); }
+  60% { transform: translate3d(-8px, -9px, 0) rotate(-3.2deg) scale(1.12); }
+  72% { transform: translate3d(8px, -7px, 0) rotate(3.2deg) scale(1.14); }
+  84% { transform: translate3d(-4px, -3px, 0) rotate(-1.5deg) scale(1.09); }
+}
+
+.animate-box-rumble {
+  animation: boxRumble 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes lidPopOpen {
+  0% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg) scale(1);
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(0, -38px, 34px) rotateX(20deg) rotateZ(-5deg) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(58px, -260px, 85px) rotateX(80deg) rotateZ(26deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.animate-lid-pop {
+  animation: lidPopOpen 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes ribbonSlideOff {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -155px, 0) scale(1.38) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+.animate-ribbon-fly {
+  animation: ribbonSlideOff 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lightBeamErupt {
+  0% {
+    transform: scaleY(0.05) scaleX(0.35);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1) scaleX(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1.3) scaleX(1.95);
+    opacity: 0.16;
+  }
+}
+
+.animate-light-erupt {
+  animation: lightBeamErupt 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes cardRiseReveal {
+  0% {
+    transform: translate3d(0, 125px, 0) scale(0.55) rotate(-6deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translate3d(0, -16px, 0) scale(1.05) rotate(1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-card-rise {
+  animation: cardRiseReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes softShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-10px, 0, 0); }
+  40% { transform: translate3d(10px, 0, 0); }
+  60% { transform: translate3d(-7px, 0, 0); }
+  80% { transform: translate3d(7px, 0, 0); }
+}
+
+.animate-shake {
+  animation: softShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes ticketPeelExit {
+  0% {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  35% {
+    transform: perspective(1200px) rotateY(-18deg) rotateX(8deg) scale(1.04) translate3d(-12px, -20px, 40px);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1200px) rotateY(-68deg) rotateX(24deg) scale(0.82) translate3d(-140%, -35%, 120px);
+    opacity: 0;
+  }
+}
+
+.animate-ticket-peel {
+  animation: ticketPeelExit 0.85s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+  transform-origin: left top;
+}
+
+@keyframes cornerPeelBack {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+    transform: translate3d(8%, -5%, 0);
+    opacity: 0;
+  }
+}
+
+/* CINEMATIC SKY LANTERN FLIGHT (Bottom-Right -> Curl -> Top-Left!) */
+@keyframes grandLanternSwim {
+  0% {
+    transform: translate3d(calc(50vw + 24%), calc(52vh + 22%), 0) scale(1.12) rotate(14deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(18vw, 18vh, 0) scale(1.22) rotate(-9deg);
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(-4vw, 1vh, 0) scale(1.16) rotate(10deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(6vw, -12vh, 0) scale(1.0) rotate(-14deg);
+    opacity: 1;
+  }
+  74% {
+    transform: translate3d(-18vw, -26vh, 0) scale(0.82) rotate(-6deg);
+    opacity: 0.96;
+  }
+  92% {
+    transform: translate3d(-44vw, -48vh, 0) scale(0.56) rotate(-12deg);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(calc(-55vw - 26%), calc(-62vh - 28%), 0) scale(0.38) rotate(-16deg);
+    opacity: 0;
+  }
+}
+
+.animate-grand-lantern {
+  animation: grandLanternSwim 5.6s cubic-bezier(0.38, 0.08, 0.25, 0.98) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes lanternFlameFlicker {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.92; }
+  35% { transform: scale(1.12, 0.94) translateY(-1px); opacity: 1; }
+  70% { transform: scale(0.95, 1.08) translateY(1px); opacity: 0.86; }
+}
+
+.animate-flame {
+  animation: lanternFlameFlicker 0.9s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes ambientLanternDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0) rotate(3deg);
+  }
+}
+
+.animate-ambient-lantern {
+  animation: ambientLanternDrift 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(0.7); opacity: 0.35; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+
+.animate-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes modalRise {
+  0% {
+    transform: translate3d(0, 28px, 0) scale(0.94);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-modal-rise {
+  animation: modalRise 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInSlow {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeInSlow 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popHeart {
+  0% { transform: translate3d(0, 0, 0) scale(0.35); opacity: 0; }
+  25% { opacity: 1; transform: translate3d(var(--tx, 0px), -26px, 0) scale(1.18); }
+  100% { opacity: 0; transform: translate3d(calc(var(--tx, 0px) * 1.8), -116px, 0) scale(0.78); }
+}
+
+.animate-pop-heart {
+  animation: popHeart 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.68); opacity: 0; }
+}
+
+.animate-ring-pulse {
+  animation: ringPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes promiseStampPop {
+  0% { transform: scale(1.4) rotate(-8deg); opacity: 0; }
+  65% { transform: scale(0.94) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-stamp-pop {
+  animation: promiseStampPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft rose editorial calendar grid for light theme */
+.calendar-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(190, 18, 60, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(190, 18, 60, 0.065) 1px, transparent 1px);
+  background-size: 92px 92px;
+}
+
+/* Hide scrollbar cleanly on horizontal quick-jump bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-aurora-3,
+  .animate-prism,
+  .animate-gift-float,
+  .animate-ambient-lantern,
+  .ribbon-shimmer::after {
+    animation: none !important;
+  }
+}
