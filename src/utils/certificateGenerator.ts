@@ -241,20 +241,27 @@ function renderDesignOne(
 
   // Quote marks flanking body
   ctx.font = '700 58px "Playfair Display", Georgia, serif';
-  ctx.fillText('“', -340, 145);
-  ctx.fillText('”', 340, 145);
+  ctx.fillText('“', -360, 145);
+  ctx.fillText('”', 360, 145);
 
-  const k = (opts.kissCount ?? 0).toLocaleString('en-US');
+  const rawKiss = Math.max(0, Math.floor(opts.kissCount ?? 0));
+  const k = rawKiss.toLocaleString('en-US');
+  const extra = rawKiss - 1000;
+
+  // Prominent uncapped total kiss count highlight
+  ctx.fillStyle = '#a80306';
+  ctx.font = '700 35px "Hind Siliguri", sans-serif';
+  ctx.fillText(`গোলুর দেওয়া মোট KISS: ${k} টি 💋`, 0, 118);
+
   ctx.fillStyle = '#7f1d1d';
-  ctx.font = '600 29px "Hind Siliguri", sans-serif';
-  drawWrapText(
-    ctx,
-    `২০২৭ সালের শুরুতেই বাবাইয়ের কাছ থেকে ${k} টি চুমু দাবি করেছে গোলু।`,
-    0,
-    120,
-    600,
-    46
-  );
+  ctx.font = '600 26px "Hind Siliguri", sans-serif';
+  const bonusLine =
+    rawKiss > 1000
+      ? `১,০০০ টার্গেট ছাড়িয়ে আরও +${extra.toLocaleString('en-US')} টি EXTRA KISS! 🔥`
+      : rawKiss === 1000
+      ? 'পুরো ১,০০০ KISS সম্পন্ন! বাবাইয়ের আনলিমিটেড রিফিল ফ্রি! ✨'
+      : `২০২৭ সালের শুরুতেই গোলু বাবাইকে ${k} টি KISS উপহার দিয়েছে।`;
+  drawWrapText(ctx, bonusLine, 0, 174, 650, 38);
 
   // Bottom editorial date/time block
   ctx.fillStyle = '#a80306';

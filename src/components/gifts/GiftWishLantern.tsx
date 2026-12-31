@@ -53,12 +53,12 @@ export function GiftWishLantern({
     triggerBurst('normal');
 
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    // Wait for the majestic bottom-right -> curl -> top-left swim (5.4s) before God popup!
+    // Match the 6.8s medium-pace center circle swim + Hi Golu wave before God popup!
     timerRef.current = window.setTimeout(() => {
       setIsFlying(false);
       setShowGrantedPopup(true);
       triggerBurst('huge');
-    }, 5350);
+    }, 6650);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -114,20 +114,27 @@ export function GiftWishLantern({
         ))}
       </div>
 
-      {/* GIANT CINEMATIC LANTERN: Bottom-Right -> Swims & Curls -> Top-Left Exit! */}
+      {/* GIANT FANCY LANTERN: Appears immediately -> Circles Center -> Says Hi Golu -> Exits Top-Left! */}
       {isFlying && (
         <div
           aria-live="polite"
-          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#180406]/35 backdrop-blur-[1.5px]"
+          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#180406]/42 backdrop-blur-[2px]"
         >
           <div key={flightKey} className="animate-grand-lantern relative">
+            {/* Speech bubble saying Hi to Golu during the center circle swim */}
+            <div className="animate-lantern-hi absolute -top-14 left-1/2 z-20 whitespace-nowrap rounded-2xl border-2 border-[#fde047] bg-[#fffaf2] px-4 py-1.5 text-center shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+              <span className="font-display text-lg font-bold text-[#8f1116] sm:text-xl">
+                Hi Golu! 👋💛
+              </span>
+            </div>
             <LanternSvg
-              className="w-[195px] drop-shadow-[0_0_75px_rgba(251,146,60,0.92)] sm:w-[250px]"
+              fancy
+              className="w-[175px] drop-shadow-[0_0_85px_rgba(251,191,36,0.95)] sm:w-[230px]"
               warmVariant="gold"
             />
           </div>
-          <p className="absolute bottom-10 inset-x-0 text-center font-display text-xl font-bold text-amber-100 drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)] sm:text-2xl">
-            তোমার গোপন ইচ্ছে আকাশে ভেসে যাচ্ছে…
+          <p className="absolute bottom-8 inset-x-4 text-center font-display text-lg font-bold text-amber-100 drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)] sm:bottom-10 sm:text-2xl">
+            তোমার গোপন wish নিয়ে ফানুস আকাশে যাচ্ছে… ✨
           </p>
         </div>
       )}

@@ -22,7 +22,9 @@ interface FloatingEmoji {
 }
 
 function getMilestone(count: number): string {
-  if (count >= 1000)
+  if (count > 1000)
+    return `${count.toLocaleString()} KISSES! +${(count - 1000).toLocaleString()} extra beyond 1,000 — counted on your certificate 💋🔥`;
+  if (count === 1000)
     return '1,000 KISSES unlocked! Babai owes you unlimited refills all year 💋';
   if (count >= 500)
     return 'Halfway to 1,000 KISS! Golu is officially spoiled in 2027 😘';
