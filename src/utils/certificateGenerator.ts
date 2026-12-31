@@ -68,6 +68,18 @@ function drawWrapText(
   return y;
 }
 
+function drawBottomLeftNameRef(
+  ctx: CanvasRenderingContext2D,
+  H: number
+) {
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255, 250, 245, 0.88)';
+  ctx.font = '600 18px "Space Mono", monospace';
+  ctx.fillText('GOLU : JAYASHREE MAITY , BABAI : ANANDA JANA', 32, H - 24);
+  ctx.restore();
+}
+
 function drawDiagonalSunShadow(ctx: CanvasRenderingContext2D, W: number, H: number, strength = 0.24) {
   ctx.save();
   // Top-left shadow wedge
@@ -160,18 +172,18 @@ function renderDesignOne(
   ctx.fillRect(0, 0, W, H);
 
   ctx.save();
-  ctx.translate(W / 2, H / 2 + 20);
-  ctx.rotate(-0.075);
+  ctx.translate(W / 2, H / 2 + 4);
+  ctx.rotate(-0.048);
 
   // Soft shadow under card
   ctx.shadowColor = 'rgba(40,0,0,0.48)';
-  ctx.shadowBlur = 46;
-  ctx.shadowOffsetX = 14;
-  ctx.shadowOffsetY = 26;
+  ctx.shadowBlur = 42;
+  ctx.shadowOffsetX = 12;
+  ctx.shadowOffsetY = 22;
 
-  // Main tilted ivory white card
-  const cw = 960;
-  const ch = 680;
+  // Main tilted ivory white card (fuller size to minimize wasted red space)
+  const cw = 1020;
+  const ch = 720;
   ctx.fillStyle = '#f8f5f2';
   ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
 
@@ -278,10 +290,11 @@ function renderDesignOne(
   // Subtle top/bottom label outside tilted card
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(255,245,245,0.92)';
-  ctx.font = '700 32px "Hind Siliguri", sans-serif';
-  ctx.fillText('শুভ নববর্ষ ২০২৭ · অফিসিয়াল সার্টিফিকেট', W / 2, 138);
+  ctx.font = '700 30px "Hind Siliguri", sans-serif';
+  ctx.fillText('শুভ নববর্ষ ২০২৭ · অফিসিয়াল সার্টিফিকেট', W / 2, 68);
   ctx.font = '600 24px "Space Mono", monospace';
-  ctx.fillText('GOLU X BABAI  •  For Life - Until we live  •  LOBU', W / 2, H - 108);
+  ctx.fillText('GOLU X BABAI  •  For Life - Until we live  •  LOBU', W / 2, H - 72);
+  drawBottomLeftNameRef(ctx, H);
 }
 
 /* =====================================================================
@@ -308,10 +321,11 @@ function renderDesignTwo(
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f8fafc';
   ctx.font = '700 30px "Hind Siliguri", sans-serif';
-  ctx.fillText('গোপন ইচ্ছে ফানুস · ২০২৭', W / 2, 162);
+  ctx.fillText('গোপন ইচ্ছে ফানুস · ২০২৭', W / 2, 74);
 
   ctx.save();
-  ctx.translate(W / 2, H / 2 - 40);
+  ctx.translate(W / 2, H / 2 - 42);
+  ctx.scale(1.06, 1.06);
 
   // Tilted deep burgundy envelope behind the lace card
   ctx.save();
@@ -454,12 +468,13 @@ function renderDesignTwo(
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(255,255,255,0.95)';
   ctx.font = '700 28px "Hind Siliguri", sans-serif';
-  ctx.fillText('গোলুর গোপন ইচ্ছেটি সুরক্ষিত ও আশীর্বাদপ্রাপ্ত।', W / 2, H - 166);
-  ctx.font = '600 26px "Hind Siliguri", sans-serif';
-  ctx.fillText('আশীর্বাদ — ভগবান (ছোট্ট বান্দর)', W / 2, H - 120);
-  ctx.font = 'italic 600 24px "Playfair Display", Georgia, serif';
+  ctx.fillText('গোলুর গোপন ইচ্ছেটি সুরক্ষিত ও আশীর্বাদপ্রাপ্ত।', W / 2, H - 140);
+  ctx.font = '600 25px "Hind Siliguri", sans-serif';
+  ctx.fillText('আশীর্বাদ — ভগবান (ছোট্ট বান্দর)', W / 2, H - 102);
+  ctx.font = 'italic 600 23px "Playfair Display", Georgia, serif';
   ctx.fillStyle = 'rgba(255,255,255,0.88)';
-  ctx.fillText('Golu X Babai  ·  For Life - Until we live  ·  LOBU', W / 2, H - 74);
+  ctx.fillText('Golu X Babai  ·  For Life - Until we live  ·  LOBU', W / 2, H - 64);
+  drawBottomLeftNameRef(ctx, H);
 }
 
 /* =====================================================================
@@ -482,11 +497,11 @@ function renderDesignThree(
   ctx.fillRect(0, 0, W, H);
 
   ctx.save();
-  ctx.translate(W / 2, H / 2 - 10);
-  ctx.rotate(-0.032);
+  ctx.translate(W / 2, H / 2 + 16);
+  ctx.rotate(-0.022);
 
-  const cw = 900;
-  const ch = 920;
+  const cw = 980;
+  const ch = 900;
 
   ctx.shadowColor = 'rgba(55, 5, 10, 0.35)';
   ctx.shadowBlur = 44;
@@ -582,7 +597,8 @@ function renderDesignThree(
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(255,245,245,0.92)';
   ctx.font = 'italic 600 26px "Playfair Display", Georgia, serif';
-  ctx.fillText('Golu X Babai  ·  For Life - Until we live  ·  LOBU', W / 2, H - 86);
+  ctx.fillText('Golu X Babai  ·  For Life - Until we live  ·  LOBU', W / 2, H - 68);
+  drawBottomLeftNameRef(ctx, H);
 }
 
 /* =====================================================================
@@ -607,8 +623,8 @@ function renderDesignFour(
   // Studio viewfinder corner brackets matching reference image_b8697add.png
   ctx.strokeStyle = 'rgba(70, 5, 10, 0.65)';
   ctx.lineWidth = 4;
-  const b = 58;
-  const m = 56;
+  const b = 52;
+  const m = 34;
   ctx.beginPath();
   ctx.moveTo(m, m + b); ctx.lineTo(m, m); ctx.lineTo(m + b, m);
   ctx.moveTo(W - m - b, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + b);
@@ -618,8 +634,9 @@ function renderDesignFour(
 
   // Tilted white Polaroid frame
   ctx.save();
-  ctx.translate(W / 2, H / 2 - 115);
-  ctx.rotate(-0.11);
+  ctx.translate(W / 2, H / 2 - 118);
+  ctx.rotate(-0.085);
+  ctx.scale(0.98, 0.98);
 
   const pw = 660;
   const ph = 790;
@@ -700,18 +717,19 @@ function renderDesignFour(
 
   ctx.restore();
 
-  // Bottom poster typography matching Xiaomi 520 reference layout
+  // Bottom poster typography matching reference layout
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 34px "Space Mono", monospace';
-  ctx.fillText(`${dateLabel}  •  ${timeLabel}`, W / 2, H - 256);
+  ctx.font = '700 32px "Space Mono", monospace';
+  ctx.fillText(`${dateLabel}  •  ${timeLabel}`, W / 2, H - 216);
 
-  ctx.font = '700 58px "Playfair Display", Georgia, serif';
-  ctx.fillText('Golu X Babai · 2027', W / 2, H - 172);
+  ctx.font = '700 56px "Playfair Display", Georgia, serif';
+  ctx.fillText('Golu X Babai · 2027', W / 2, H - 142);
 
   ctx.fillStyle = 'rgba(255,245,245,0.94)';
-  ctx.font = 'italic 600 29px "Playfair Display", Georgia, serif';
-  ctx.fillText('For Life - Until we live  ·  LOBU', W / 2, H - 110);
+  ctx.font = 'italic 600 28px "Playfair Display", Georgia, serif';
+  ctx.fillText('For Life - Until we live  ·  LOBU', W / 2, H - 88);
+  drawBottomLeftNameRef(ctx, H);
 }
 
 export async function generateCertificateDataUrl(
@@ -722,7 +740,15 @@ export async function generateCertificateDataUrl(
   }
 
   const W = 1200;
-  const H = 1500;
+  // Tighter per-certificate heights so red/accent background frames snugly with minimal wasted space
+  const H =
+    opts.order === 1
+      ? 1100
+      : opts.order === 2
+      ? 1240
+      : opts.order === 3
+      ? 1220
+      : 1260;
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
